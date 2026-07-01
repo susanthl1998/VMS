@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Gate Pass · IIM Lucknow VMS{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-10">
+  <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+    <div class="bg-iim-navy text-white px-6 py-4 text-center">
+      <div class="text-sm opacity-80">IIM Lucknow Gate Pass</div>
+      <div class="text-xl font-bold mt-1">{{ visit.visitor_name }}</div>
+    </div>
+    <div class="p-6 text-center">
+      {% if visit.status.value == 'PENDING_APPROVAL' %}
+      <div class="bg-amber-50 text-amber-800 p-4 rounded-lg mb-4">
+        ⏳ Awaiting approval from host{% if visit.is_overnight %} / warden{% endif %}. You'll receive access once approved.
+      </div>
+      {% elif visit.status.value == 'APPROVED' or visit.status.value == 'ACTIVE' %}
+      {% if qr_b64 %}
+      <img src="data:image/png;base64,{{ qr_b64 }}" alt="QR Code" class="mx-auto w-48 h-48 border rounded-lg">
+      <p class="text-sm text-gray-600 mt-4">Show this QR at the gate</p>
+      {% endif %}
+      {% elif visit.status.value == 'REJECTED' %}
+      <div class="bg-red-50 text-red-800 p-4 rounded-lg">Visit rejected. {{ visit.rejection_reason or '' }}</div>
+      {% endif %}
+      <div class="mt-6 text-left text-sm space-y-2 border-t pt-4">
+        <div class="flex justify-between"><span class="text-gray-500">Host</span><span>{{ visit.host.name }}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Type</span><span>{{ visit.visitor_type.name if visit.visitor_type else '' }}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Valid from</span><span>{{ visit.valid_from.strftime('%d %b %H:%M') }}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Valid to</span><span>{{ visit.valid_to.strftime('%d %b %H:%M') }}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Zones</span><span>{{ visit.zone_codes.replace(',', ', ') }}</span></div>
+        {% if visit.visitor and visit.visitor.aadhaar_last4 %}
+        <div class="flex justify-between"><span class="text-gray-500">ID last 4</span><span>XXXX {{ visit.visitor.aadhaar_last4 }}</span></div>
+        {% endif %}
+        <div class="flex justify-between"><span class="text-gray-500">Status</span><span class="font-medium">{{ visit.status.value }}</span></div>
+      </div>
+      <div class="mt-6 p-3 bg-iim-cream rounded text-xs text-gray-600">
+        Recommended gate: <strong>G-01 Main Academic</strong> or <strong>G-02 North Hostel</strong>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

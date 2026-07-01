@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Login · IIM Lucknow VMS{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-16">
+  <div class="bg-white rounded-xl shadow-lg p-8">
+    <h1 class="text-2xl font-bold text-iim-navy mb-2">Staff Login</h1>
+    <p class="text-sm text-gray-600 mb-6">Sign in to manage visits, approvals, or gate operations.</p>
+    {% if error %}
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4 text-sm">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="/login" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Email</label>
+        <input type="email" name="email" required class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-iim-gold outline-none" placeholder="you@iiml.ac.in">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Password</label>
+        <input type="password" name="password" required class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-iim-gold outline-none">
+      </div>
+      <button type="submit" class="w-full bg-iim-navy text-white py-2.5 rounded-lg font-medium hover:opacity-90">Sign In</button>
+    </form>
+    <div class="mt-6 p-4 bg-gray-50 rounded-lg text-xs text-gray-600">
+      <p class="font-medium mb-2">Demo accounts:</p>
+      <ul class="space-y-1">
+        <li>student@iiml.ac.in / student123</li>
+        <li>faculty@iiml.ac.in / faculty123</li>
+        <li>guard@iiml.ac.in / guard123</li>
+        <li>warden@iiml.ac.in / warden123</li>
+        <li>cso@iiml.ac.in / cso123</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

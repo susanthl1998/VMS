@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Welcome · IIM Lucknow VMS{% endblock %}
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 py-16 text-center">
+  <h1 class="text-4xl md:text-5xl font-bold text-iim-navy mb-4">Welcome to IIM Lucknow</h1>
+  <p class="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">Secure, seamless visitor management for our residential campus. Pre-register your visit, get approved, and scan your QR at the gate.</p>
+  <div class="grid md:grid-cols-3 gap-6 mb-16">
+    <div class="bg-white rounded-xl shadow p-6">
+      <div class="text-3xl mb-3">📋</div>
+      <h3 class="font-semibold text-iim-navy mb-2">1. Register</h3>
+      <p class="text-sm text-gray-600">Your host sends an invite link. Complete registration with ID and consent.</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6">
+      <div class="text-3xl mb-3">✅</div>
+      <h3 class="font-semibold text-iim-navy mb-2">2. Get Approved</h3>
+      <p class="text-sm text-gray-600">Host or warden approves. You receive your digital gate pass.</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6">
+      <div class="text-3xl mb-3">📱</div>
+      <h3 class="font-semibold text-iim-navy mb-2">3. Scan at Gate</h3>
+      <p class="text-sm text-gray-600">Show QR at the gate. Fast entry with full audit trail.</p>
+    </div>
+  </div>
+  <div class="flex flex-wrap justify-center gap-4">
+    {% if user %}
+      <a href="{{ '/guard' if user.role.value == 'GUARD' else '/host' if user.role.value in ['HOST','PLACEMENT'] else '/warden' if user.role.value == 'WARDEN' else '/admin' }}" class="bg-iim-navy text-white px-8 py-3 rounded-lg font-medium hover:opacity-90">Go to Dashboard</a>
+    {% else %}
+      <a href="/login" class="bg-iim-navy text-white px-8 py-3 rounded-lg font-medium hover:opacity-90">Staff Login</a>
+    {% endif %}
+  </div>
+</section>
+<section class="bg-white border-t">
+  <div class="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-xl font-semibold text-iim-navy mb-4">Gate Locations</h2>
+      <ul class="space-y-2 text-sm text-gray-700">
+        <li><strong>G-01</strong> Main Academic Gate</li>
+        <li><strong>G-02</strong> North Hostel Gate</li>
+        <li><strong>G-03</strong> South Hostel Gate</li>
+        <li><strong>G-04</strong> Faculty Colony Gate</li>
+        <li><strong>G-05</strong> Executive Education Gate</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-xl font-semibold text-iim-navy mb-4">Documents Required</h2>
+      <ul class="space-y-2 text-sm text-gray-700">
+        <li>Valid government photo ID (Aadhaar / Passport)</li>
+        <li>Invitation link from your host</li>
+        <li>QR gate pass (issued after approval)</li>
+      </ul>
+      <p class="mt-4 text-xs text-gray-500">Security helpline: +91-522-XXXXXX · Emergency: 100</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

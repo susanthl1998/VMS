@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}IIM Lucknow VMS{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            iim: { navy: '#1e3a5f', gold: '#c9a227', cream: '#f8f6f0' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/static/css/app.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-iim-cream min-h-screen text-gray-900">
+  <nav class="bg-iim-navy text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-iim-gold flex items-center justify-center font-bold text-iim-navy text-sm">IIM</div>
+        <div>
+          <div class="font-semibold leading-tight">IIM Lucknow</div>
+          <div class="text-xs text-gray-300">Visitor Management System</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-4 text-sm">
+        {% if user %}
+          <span class="text-gray-300">{{ user.name }} · {{ user.role.value }}</span>
+          <a href="/logout" class="bg-white/10 hover:bg-white/20 px-3 py-1 rounded">Logout</a>
+        {% else %}
+          <a href="/login" class="bg-iim-gold text-iim-navy font-medium px-4 py-1.5 rounded hover:opacity-90">Staff Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  {% block content %}{% endblock %}
+  <footer class="text-center text-xs text-gray-500 py-6 mt-8">
+    IIM Lucknow Visitor Management System · For authorized campus use only
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

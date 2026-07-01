@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Visitor Registration · IIM Lucknow VMS{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto px-4 py-10">
+  <div class="bg-white rounded-xl shadow-lg p-8">
+    <h1 class="text-xl font-bold text-iim-navy mb-1">Visitor Registration</h1>
+    <p class="text-sm text-gray-600 mb-6">Invited by <strong>{{ visit.host.name }}</strong> · {{ visit.visitor_type.name if visit.visitor_type else '' }}</p>
+    <div class="bg-gray-50 rounded-lg p-4 mb-6 text-sm space-y-1">
+      <div><span class="text-gray-500">Visitor:</span> {{ visit.visitor_name }}</div>
+      <div><span class="text-gray-500">Purpose:</span> {{ visit.purpose }}</div>
+      <div><span class="text-gray-500">Valid:</span> {{ visit.valid_from.strftime('%d %b %Y %H:%M') }} – {{ visit.valid_to.strftime('%H:%M') }}</div>
+    </div>
+    {% if error %}
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4 text-sm">{{ error }}</div>
+    {% endif %}
+    {% if visit.status.value in ['DENIED','REJECTED'] %}
+    <div class="bg-red-50 text-red-800 p-4 rounded">Registration cannot be completed. Contact your host.</div>
+    {% else %}
+    <form method="post" class="space-y-4">
+      <div>
+        <label class="text-sm font-medium">Aadhaar Number</label>
+        <input name="aadhaar" required pattern="[0-9]{12}" maxlength="12" class="w-full border rounded-lg px-3 py-2 mt-1" placeholder="12-digit Aadhaar">
+        <p class="text-xs text-gray-500 mt-1">Only last 4 digits stored. Full number hashed securely.</p>
+      </div>
+      <label class="flex items-start gap-2 text-sm">
+        <input type="checkbox" name="consent" value="true" required class="mt-1">
+        <span>I consent to IIM Lucknow collecting my data for campus security purposes per the privacy policy.</span>
+      </label>
+      <button type="submit" class="w-full bg-iim-navy text-white py-2.5 rounded-lg font-medium">Submit Registration</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

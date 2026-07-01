@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}CSO Dashboard · IIM Lucknow VMS{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <div class="flex flex-wrap items-center justify-between mb-6 gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-iim-navy">Security Operations Center</h1>
+      <p class="text-gray-600">Real-time campus visitor overview</p>
+    </div>
+    <div class="flex gap-2">
+      <form method="post" action="/admin/lockdown" onsubmit="return confirm('Activate campus lockdown? All passes will be suspended.')">
+        <button class="bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">🔒 Lockdown</button>
+      </form>
+      <form method="post" action="/admin/lockdown/lift">
+        <button class="border border-green-600 text-green-700 px-4 py-2 rounded-lg text-sm">Lift Lockdown</button>
+      </form>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-iim-navy text-white rounded-xl p-5">
+      <div class="text-3xl font-bold">{{ stats.inside }}</div>
+      <div class="text-sm opacity-80">Visitors Inside</div>
+    </div>
+    <div class="bg-white rounded-xl shadow p-5">
+      <div class="text-3xl font-bold text-amber-600">{{ stats.pending_approvals }}</div>
+      <div class="text-sm text-gray-500">Pending Approvals</div>
+    </div>
+    <div class="bg-white rounded-xl shadow p-5">
+      <div class="text-3xl font-bold text-green-600">{{ stats.entries_today }}</div>
+      <div class="text-sm text-gray-500">Entries Today</div>
+    </div>
+    <div class="bg-white rounded-xl shadow p-5">
+      <div class="text-3xl font-bold text-blue-600">{{ stats.exits_today }}</div>
+      <div class="text-sm text-gray-500">Exits Today</div>
+    </div>
+  </div>
+  <div class="grid lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl shadow p-6">
+      <h2 class="font-semibold text-iim-navy mb-4">Visitors Currently On Campus</h2>
+      <div class="space-y-2 max-h-64 overflow-y-auto text-sm">
+        {% for v in active_visits %}
+        <div class="flex justify-between border-b pb-2">
+          <div>
+            <div class="font-medium">{{ v.visitor_name }}</div>
+            <div class="text-xs text-gray-500">Host: {{ v.host.name }} · {{ v.visitor_type.name if v.visitor_type else '' }}</div>
+          </div>
+          <span class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded h-fit">INSIDE</span>
+        </div>
+        {% else %}
+        <p class="text-gray-500">No visitors currently inside.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6">
+      <h2 class="font-semibold text-iim-navy mb-4">Watchlist</h2>
+      <form method="post" action="/admin/watchlist" class="flex flex-wrap gap-2 mb-4">
+        <input name="name" placeholder="Name" class="border rounded px-2 py-1 text-sm flex-1 min-w-[100px]">
+        <input name="phone" placeholder="Phone" class="border rounded px-2 py-1 text-sm flex-1 min-w-[100px]">
+        <input name="reason" required placeholder="Reason" class="border rounded px-2 py-1 text-sm flex-1 min-w-[120px]">
+        <button class="bg-iim-navy text-white px-3 py-1 rounded text-sm">Add</button>
+      </form>
+      <div class="space-y-2 text-sm max-h-40 overflow-y-auto">
+        {% for w in watchlist %}
+        <div class="border rounded p-2">
+          <div class="font-medium">{{ w.name or w.phone or 'Unknown' }}</div>
+          <div class="text-xs text-gray-500">{{ w.reason }}</div>
+        </div>
+        {% else %}
+        <p class="text-gray-500">No watchlist entries.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 lg:col-span-2">
+      <h2 class="font-semibold text-iim-navy mb-4">Audit Log</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead><tr class="text-left text-gray-500 border-b"><th class="pb-2">Time</th><th class="pb-2">Entity</th><th class="pb-2">Action</th><th class="pb-2">Details</th></tr></thead>
+          <tbody>
+            {% for a in audits %}
+            <tr class="border-b">
+              <td class="py-2 text-xs">{{ a.created_at.strftime('%H:%M:%S') }}</td>
+              <td>{{ a.entity }}</td>
+              <td>{{ a.action }}</td>
+              <td class="text-gray-600 truncate max-w-xs">{{ a.details or '—' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
